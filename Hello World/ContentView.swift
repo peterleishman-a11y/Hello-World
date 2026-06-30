@@ -16,11 +16,19 @@ struct ContentView: View {
                 .font(.system(size: 80, weight: .bold, design: .rounded))
                 .monospacedDigit()
 
-            Button("Increment") {
-                count += 1
+            HStack(spacing: 16) {
+                Button("Decrement") {
+                    count -= 1
+                }
+                .font(.title2)
+                .buttonStyle(.bordered)
+
+                Button("Increment") {
+                    count += 1
+                }
+                .font(.title2)
+                .buttonStyle(.borderedProminent)
             }
-            .font(.title2)
-            .buttonStyle(.borderedProminent)
 
             Button("Reset") {
                 count = 0
