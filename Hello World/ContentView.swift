@@ -8,12 +8,25 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var count = 0
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 24) {
+            Text("\(count)")
+                .font(.system(size: 80, weight: .bold, design: .rounded))
+                .monospacedDigit()
+
+            Button("Increment") {
+                count += 1
+            }
+            .font(.title2)
+            .buttonStyle(.borderedProminent)
+
+            Button("Reset") {
+                count = 0
+            }
+            .font(.body)
+            .foregroundStyle(.secondary)
         }
         .padding()
     }
